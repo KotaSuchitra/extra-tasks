@@ -1,0 +1,27 @@
+1. Structure Differences
+
+//B-Tree
+1. Keys + data (records) are stored in all nodes (internal + leaf).
+2. A node may have m/2 to m children (where m = order).
+3. Leaves are not linked.
+4. Searching may stop at an internal node, not necessarily a leaf.
+
+//B+-Tree
+
+1. Internal nodes contain only keys (no data).
+2. Leaf nodes contain all key–value pairs.
+3. All leaves are linked as a linked list → fast range queries.
+4. Searching always ends at a leaf node.
+
+
+2. Access Pattern Differences
+
+//B-Tree search
+
+1. May finish at any level (internal or leaf).
+2. Slightly faster for single-key lookup (less pointer chasing).
+
+//B+-Tree search
+
+1. Must always go down to the leaf level.
+2. But leaf nodes are sequentially linked → best for range queries and databases.
